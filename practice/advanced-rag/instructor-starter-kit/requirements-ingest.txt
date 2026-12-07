@@ -1,0 +1,8 @@
+# Local PDF ingestion (scripts/ingest.py, scripts/eval_parsers.py, scripts/batch_ingest.py).
+# Gate C / C-3: pypdfium2 is now part of the runtime lock (requirements.txt) for online registration; this file
+# keeps the same total set for local use.
+# Python 3.12. Exact pins. Added in B03-23B (PM-approved default fallback parser).
+-r requirements.txt
+
+# pypdfium2==5.15.2 (Apache-2.0 / BSD-3-Clause; wheels bundle PDFium (BSD-3) + permissive dependency
+# licenses, no Python dependencies; reports/PDF_PARSER_DEPENDENCY_LICENSE_REPORT.md) comes from requirements.txt.

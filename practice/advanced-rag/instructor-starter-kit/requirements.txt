@@ -1,0 +1,94 @@
+# Instructor Starter Kit runtime (Vercel Python Function installs this file).
+# GENERATED from the verified environment of the 2026-12-05 PoC (no new version selection).
+# Python 3.12. Exact pins; platform-only packages keep their environment marker.
+
+# --- direct dependencies ---
+fastapi==0.165.1
+langchain-openai==1.8.6
+langgraph==1.2.25
+# mcp (MIT): moved here from book/lessons/advanced-rag/requirements-labs.txt in Gate D (same pins) for the
+# agent's MCP endpoint; <2 because mcp.server.fastmcp is the 1.x API used in Chapter 09.
+mcp==1.30.0
+pydantic==2.14.4
+pypdf==6.21.4
+# pypdfium2 (Apache-2.0 / BSD-3-Clause, no Python deps): moved here from requirements-ingest.txt in Gate C / C-3 so
+# online registration uses the same AUTO parser chain as local processing (IMP-44).
+pypdfium2==5.15.2
+python-dotenv==1.2.4
+supabase==2.34.1
+uvicorn==0.55.0
+
+# --- transitive dependencies (pinned for reproducibility) ---
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+attrs==26.1.0
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+click==8.5.1
+cryptography==51.0.1
+deprecation==2.1.0
+distro==1.9.0
+h11==0.16.0
+h2==4.4.1
+hpack==4.2.0
+httpcore==1.0.9
+httpcore2==2.18.0
+httpx==0.28.1
+httpx-sse==0.4.3
+httpx2==2.18.0
+hyperframe==6.1.0
+idna==3.21
+jiter==0.19.0
+jsonpatch==1.48
+jsonpointer==3.12
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+langchain-core==1.9.0
+langchain-protocol==0.0.22
+langgraph-checkpoint==4.3.2
+langgraph-prebuilt==1.1.3
+langgraph-sdk==0.4.14
+langsmith==0.16.8
+multidict==7.2.1
+openai==3.63.0
+opentelemetry-api==1.45.3
+orjson==3.13.0
+ormsgpack==1.13.1
+packaging==26.4
+postgrest==2.34.1
+propcache==0.5.4
+pycparser==3.12
+pydantic_core==2.50.5
+pydantic-settings==2.16.4
+PyJWT==2.15.1
+python-multipart==0.0.34
+pywin32==312; sys_platform == "win32"
+PyYAML==6.0.4
+realtime==2.34.1
+referencing==0.37.0
+regex==2026.12.2
+requests==2.34.2
+requests-toolbelt==1.0.0
+rpds-py==2026.9.1
+sniffio==1.3.1
+sse-starlette==3.7.1
+starlette==1.10.0
+storage3==2.34.1
+supabase-auth==2.34.1
+supabase-functions==2.34.1
+tenacity==9.2.1
+tiktoken==0.14.0
+truststore==0.10.5
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+urllib3==2.8.0
+uuid_utils==0.20.0
+websockets==15.0.1
+xxhash==4.1.0
+yarl==1.25.1
+zstandard==0.25.0
+
+
+psycopg[binary]==3.3.9

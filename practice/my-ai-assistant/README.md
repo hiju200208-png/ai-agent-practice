@@ -17,7 +17,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-`[MOCK 예시]`는 실제 모델 답변이 아닙니다. 공통 `requirements.txt`에는 후속 Lesson 06에서 사용할 Chroma가 포함되어 있으므로 Lesson 01에서 설치해 두면 전체 회귀 테스트를 실행할 수 있습니다. Mock 실행 자체는 API Key와 외부 모델 호출이 필요하지 않습니다.
+`[MOCK 예시]`는 실제 모델 답변이 아닙니다. 공통 `requirements.txt`에는 대체 벡터 저장소 실습에 사용할 Chroma가 포함되어 있으므로 Lesson 01에서 설치해 두면 전체 회귀 테스트를 실행할 수 있습니다. Mock 실행 자체는 API Key와 외부 모델 호출이 필요하지 않습니다.
 
 ## 실제 OpenAI API 호출 — 유료일 수 있음
 
@@ -52,7 +52,7 @@ python main.py --mode live --fallback gemini "안녕하세요. 한 문장으로 
 - 키·모델 누락 같은 **설정 오류는 폴백하지 않고** 바로 알려 줍니다.
 - Gemini만 단독으로 호출하려면 `--provider gemini`를 사용합니다.
 
-**검증 기준:** Mock 테스트, API Key/Model 누락 테스트, 폴백 동작 테스트(가짜 클라이언트 사용, API 키 불필요), 실제 Live 응답과 Usage를 구분합니다. Live 검증 결과는 `docs/improvement/A3_FOUNDATION_IMPLEMENTATION_REPORT.md`에 기록합니다.
+**검증 기준:** Mock 테스트, API Key/Model 누락 테스트, 폴백 동작 테스트(가짜 클라이언트 사용, API 키 불필요), 실제 Live 응답과 Usage를 구분합니다. Live 검증을 수행한 경우 실제 출력과 Usage를 로컬 실습 기록에 남깁니다.
 
 ## Lesson 02 — 반복 질문용 콘솔 프로그램
 
@@ -98,7 +98,9 @@ python -m unittest discover -s tests -v
 
 OpenAI Embeddings API의 실측 결과를 별도로 확인하려면 로컬 `.env`에 `OPENAI_API_KEY`와 사용 가능한 **임베딩 전용** `OPENAI_EMBEDDING_MODEL`을 설정한 뒤 `python embedding_search.py "마감일" --mode live`를 명시적으로 실행합니다. 이때 질문과 문단을 전송하고 API 사용량에 따라 별도 요금이 발생할 수 있습니다. 기본 Fixture는 API 호출이 없습니다.
 
-## Lesson 06 — Chroma 영속 벡터 저장소
+## Lesson 06 — PostgreSQL·pgvector와 대체 Chroma 실습
+
+공통 강의안은 PostgreSQL·pgvector로 진행합니다. [Lesson 06 강의안](https://github.com/GilbertMoon/ai-agent-engineering-book/tree/main/book/lessons/lesson06)에서 환경 설정과 파일 작성 절차를 확인하세요. 아래 명령은 이 저장소에 함께 있는 Chroma 대체 실습입니다.
 
 Lesson 05의 벡터 검색 결과를 Chroma 컬렉션에 저장하고, **별도의 프로세스에서 다시 열어 검색**합니다.
 

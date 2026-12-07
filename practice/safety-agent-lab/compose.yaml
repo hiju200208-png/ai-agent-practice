@@ -1,0 +1,18 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      - POSTGRES_DB=safety
+      - POSTGRES_USER=safety_writer
+      - POSTGRES_PASSWORD
+    ports:
+      - "127.0.0.1:${LAB_DB_PORT:-55432}:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "safety_writer", "-d", "safety"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    volumes:
+      - safety_data:/var/lib/postgresql/data
+volumes:
+  safety_data:

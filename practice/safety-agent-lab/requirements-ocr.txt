@@ -1,0 +1,13 @@
+# Optional OCR for LAB_CHUNKING=advanced (scanned pages and images). Local only, no API key.
+# Install after requirements-lock.txt:  ./.venv/Scripts/python.exe -m pip install -r requirements-ocr.txt
+# The Korean model (PP-OCRv5 mobile, ~10 MB) downloads once on first use from the RapidOCR model hub.
+-r requirements-lock.txt
+rapidocr==3.10.0
+opencv-python-headless==5.1.0.95
+shapely==2.2.0
+pyclipper==1.4.0
+omegaconf==2.4.0
+colorama==0.4.6
+colorlog==6.12.0
+six==1.17.0
+tqdm==4.70.1

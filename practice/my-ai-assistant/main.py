@@ -58,6 +58,17 @@ class MockClient:
         )
 
 
+def _openai_output_limit() -> int:
+    """Bound the educational Live request; never retry automatically."""
+    try:
+        limit = int(os.getenv("OPENAI_MAX_OUTPUT_TOKENS", os.getenv("MAX_OUTPUT_TOKENS", "1024")))
+    except ValueError:
+        raise ValueError("OPENAI_MAX_OUTPUT_TOKENS는 정수여야 합니다.") from None
+    if not 16 <= limit <= 8192:
+        raise ValueError("OPENAI_MAX_OUTPUT_TOKENS는 16~8192 범위여야 합니다.")
+    return limit
+
+
 class OpenAIClient:
     def __init__(self, api_key: str, model: str):
         if not api_key:
@@ -92,19 +103,29 @@ class OpenAIClient:
         response = self.client.responses.create(
             model=self.model,
             input=question,
-            # 고정값 대신 .env에서 읽은 값을 사용합니다.
-            max_output_tokens=self.max_output_tokens,
+            max_output_tokens=_openai_output_limit(),
         )
-
+        status = getattr(response, "status", None)
+        reason = getattr(getattr(response, "incomplete_details", None), "reason", None)
+        output_text = response.output_text or ""
         usage = getattr(response, "usage", None)
-        detail = (
-            getattr(usage, "input_tokens_details", None)
-            if usage is not None
-            else None
-        )
-
+        if os.getenv("OPENAI_DEBUG", "") == "1":
+            print(
+                f"[DEBUG] status={status}; reason={reason}; "
+                f"output_text_length={len(output_text)}; "
+                f"input={getattr(usage, 'input_tokens', None)}; "
+                f"output={getattr(usage, 'output_tokens', None)}",
+                file=sys.stderr,
+            )
+        if status != "completed":
+            if status == "incomplete" and reason == "max_output_tokens":
+                raise ValueError("OpenAI 응답 미완료: 출력 토큰 상한 도달.")
+            raise ValueError("OpenAI 응답이 완료되지 않았습니다.")
+        if not output_text.strip():
+            raise ValueError("OpenAI 응답 텍스트가 비어 있습니다.")
+        detail = getattr(usage, "input_tokens_details", None) if usage is not None else None
         return Reply(
-            text=response.output_text or "",
+            text=output_text,
             model=getattr(response, "model", self.model),
             input_tokens=getattr(usage, "input_tokens", None),
             output_tokens=getattr(usage, "output_tokens", None),
@@ -249,6 +270,8 @@ def load_local_env() -> None:
         "GEMINI_API_KEY",
         "GEMINI_MODEL_NAME",
         "MAX_OUTPUT_TOKENS",
+        "OPENAI_MAX_OUTPUT_TOKENS",
+        "OPENAI_DEBUG",
     }
 
     for line in env_path.read_text(encoding="utf-8-sig").splitlines():

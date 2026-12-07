@@ -1,0 +1,14 @@
+# Never upload local secrets, environments, evidence or build caches to Vercel (Gate C / C-3).
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+tests/
+reports/
+supabase/
+*.pdf
+*.log

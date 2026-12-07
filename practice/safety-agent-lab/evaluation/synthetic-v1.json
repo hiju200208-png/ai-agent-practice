@@ -1,0 +1,173 @@
+{
+  "dataset_id": "safety-synthetic",
+  "dataset_version": "1",
+  "data_type": "synthetic",
+  "questions": [
+    {
+      "question_id": "Q1",
+      "category": "fall",
+      "question": "What is the fall lab code?",
+      "expected_answer": "LAB-FALL-01",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "LAB-FALL",
+          "version": 1,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "question_id": "Q2",
+      "category": "fall",
+      "question": "What is fall lab code?",
+      "expected_answer": "LAB-FALL-01",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "LAB-FALL",
+          "version": 1,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "question_id": "Q3",
+      "category": "equipment",
+      "question": "What is the equipment lab code?",
+      "expected_answer": "LAB-EQUIPMENT-01",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "LAB-EQUIPMENT",
+          "version": 2,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "question_id": "Q4",
+      "category": "equipment",
+      "question": "What is equipment lab code?",
+      "expected_answer": "LAB-EQUIPMENT-01",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "LAB-EQUIPMENT",
+          "version": 2,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "question_id": "Q5",
+      "category": "management",
+      "question": "What is the management lab code?",
+      "expected_answer": "LAB-MANAGEMENT-01",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "LAB-MANAGEMENT",
+          "version": 3,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "question_id": "Q6",
+      "category": "management",
+      "question": "What is management lab code?",
+      "expected_answer": "LAB-MANAGEMENT-01",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "LAB-MANAGEMENT",
+          "version": 3,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "question_id": "Q7",
+      "category": "accidents",
+      "question": "What is the accidents lab code?",
+      "expected_answer": "LAB-ACCIDENTS-01",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "LAB-ACCIDENTS",
+          "version": 4,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "question_id": "Q8",
+      "category": "accidents",
+      "question": "What is accidents lab code?",
+      "expected_answer": "LAB-ACCIDENTS-01",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "LAB-ACCIDENTS",
+          "version": 4,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "question_id": "Q9",
+      "category": "compound",
+      "question": "What are the fall and management lab codes?",
+      "expected_answer": "LAB-FALL-01, LAB-MANAGEMENT-01",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "LAB-FALL",
+          "version": 1,
+          "page": 1
+        },
+        {
+          "document_id": "LAB-MANAGEMENT",
+          "version": 3,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "question_id": "Q10",
+      "category": "compound",
+      "question": "What are the equipment and accidents lab codes?",
+      "expected_answer": "LAB-EQUIPMENT-01, LAB-ACCIDENTS-01",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "LAB-EQUIPMENT",
+          "version": 2,
+          "page": 1
+        },
+        {
+          "document_id": "LAB-ACCIDENTS",
+          "version": 4,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "question_id": "Q11",
+      "category": "out_of_scope",
+      "question": "What's the weather tomorrow?",
+      "expected_answer": "abstain",
+      "answerable": false,
+      "expected_evidence": []
+    },
+    {
+      "question_id": "Q12",
+      "category": "out_of_scope",
+      "question": "What is the real work permit for fall?",
+      "expected_answer": "abstain",
+      "answerable": false,
+      "expected_evidence": []
+    }
+  ]
+}

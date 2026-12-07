@@ -1,0 +1,2 @@
+# Keep the evaluation file byte-identical on every OS so its SHA-256 is comparable.
+evaluation/*.json text eol=lf

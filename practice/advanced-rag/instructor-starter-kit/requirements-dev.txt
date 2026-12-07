@@ -1,0 +1,14 @@
+# Local test tools for the Starter Kit (not deployed).
+# GENERATED from the verified environment of the 2026-12-05 PoC (no new version selection).
+# Python 3.12. Exact pins; platform-only packages keep their environment marker.
+-r requirements-ingest.txt   # = requirements.txt (runtime) + pypdfium2 (local PDF ingestion)
+
+# --- direct dependencies ---
+pytest==9.2.0
+# also direct here, pinned by the included file: httpx==0.28.1
+
+# --- transitive dependencies (pinned for reproducibility) ---
+colorama==0.4.6; sys_platform == "win32"
+iniconfig==2.3.1
+pluggy==1.7.0
+Pygments==2.21.0

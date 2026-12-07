@@ -1,0 +1,475 @@
+{
+  "dataset_id": "safety-pdf-types-extended",
+  "dataset_version": "1",
+  "data_type": "synthetic",
+  "questions": [
+    {
+      "question_id": "E01",
+      "document_id": "TYPE-TEXT-EN",
+      "category": "management",
+      "language": "en",
+      "pdf_type": "text",
+      "question": "What is the record retention?",
+      "expected_answer": "30 days",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-TEXT-EN",
+          "page": 1,
+          "content_type": "text"
+        }
+      ]
+    },
+    {
+      "question_id": "E02",
+      "document_id": "TYPE-TEXT-EN",
+      "category": "management",
+      "language": "en",
+      "pdf_type": "text",
+      "question": "What is the maximum platform load?",
+      "expected_answer": "150 kg",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-TEXT-EN",
+          "page": 1,
+          "content_type": "text"
+        }
+      ]
+    },
+    {
+      "question_id": "E03",
+      "document_id": "TYPE-TEXT-KO",
+      "category": "management",
+      "language": "ko",
+      "pdf_type": "text",
+      "question": "기록 보관 기간은?",
+      "expected_answer": "30일",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-TEXT-KO",
+          "page": 1,
+          "content_type": "text"
+        }
+      ]
+    },
+    {
+      "question_id": "E04",
+      "document_id": "TYPE-TEXT-KO",
+      "category": "management",
+      "language": "ko",
+      "pdf_type": "text",
+      "question": "작업발판 최대 하중은?",
+      "expected_answer": "150 kg",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-TEXT-KO",
+          "page": 1,
+          "content_type": "text"
+        }
+      ]
+    },
+    {
+      "question_id": "E05",
+      "document_id": "TYPE-TEXT-MIX",
+      "category": "management",
+      "language": "mixed",
+      "pdf_type": "text",
+      "question": "Harness 점검 주기는?",
+      "expected_answer": "7일",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-TEXT-MIX",
+          "page": 1,
+          "content_type": "text"
+        }
+      ]
+    },
+    {
+      "question_id": "E06",
+      "document_id": "TYPE-TEXT-MIX",
+      "category": "management",
+      "language": "mixed",
+      "pdf_type": "text",
+      "question": "TBM 담당자 전화번호는?",
+      "expected_answer": "ABSTAIN",
+      "answerable": false,
+      "expected_evidence": []
+    },
+    {
+      "question_id": "E07",
+      "document_id": "TYPE-TABLE",
+      "category": "equipment",
+      "language": "en",
+      "pdf_type": "table",
+      "question": "What is the Actual quantity of Harness?",
+      "expected_answer": "8",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-TABLE",
+          "page": 1,
+          "content_type": "table_row"
+        }
+      ]
+    },
+    {
+      "question_id": "E08",
+      "document_id": "TYPE-TABLE",
+      "category": "equipment",
+      "language": "en",
+      "pdf_type": "table",
+      "question": "What is the Required quantity of Gloves?",
+      "expected_answer": "50",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-TABLE",
+          "page": 1,
+          "content_type": "table_row"
+        }
+      ]
+    },
+    {
+      "question_id": "E09",
+      "document_id": "TYPE-TABLE",
+      "category": "equipment",
+      "language": "ko",
+      "pdf_type": "table",
+      "question": "안전화 Actual 수량은?",
+      "expected_answer": "28",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-TABLE",
+          "page": 1,
+          "content_type": "table_row"
+        }
+      ]
+    },
+    {
+      "question_id": "E10",
+      "document_id": "TYPE-TABLE",
+      "category": "equipment",
+      "language": "mixed",
+      "pdf_type": "table",
+      "question": "Group B의 Cycle은?",
+      "expected_answer": "14일",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-TABLE",
+          "page": 2,
+          "content_type": "table_row"
+        }
+      ]
+    },
+    {
+      "question_id": "E11",
+      "document_id": "TYPE-TABLE",
+      "category": "equipment",
+      "language": "mixed",
+      "pdf_type": "table",
+      "question": "Group D의 Cycle은?",
+      "expected_answer": "ABSTAIN",
+      "answerable": false,
+      "expected_evidence": []
+    },
+    {
+      "question_id": "E12",
+      "document_id": "TYPE-CHART",
+      "category": "accidents",
+      "language": "en",
+      "pdf_type": "chart",
+      "question": "How many safety incidents in Mar?",
+      "expected_answer": "15",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-CHART",
+          "page": 1,
+          "content_type": "chart_point"
+        }
+      ]
+    },
+    {
+      "question_id": "E13",
+      "document_id": "TYPE-CHART",
+      "category": "accidents",
+      "language": "en",
+      "pdf_type": "chart",
+      "question": "How many safety incidents in Feb?",
+      "expected_answer": "8",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-CHART",
+          "page": 1,
+          "content_type": "chart_point"
+        }
+      ]
+    },
+    {
+      "question_id": "E14",
+      "document_id": "TYPE-CHART",
+      "category": "accidents",
+      "language": "mixed",
+      "pdf_type": "chart",
+      "question": "Apr 안전사고 건수는?",
+      "expected_answer": "5",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-CHART",
+          "page": 1,
+          "content_type": "chart_point"
+        }
+      ]
+    },
+    {
+      "question_id": "E15",
+      "document_id": "TYPE-CHART",
+      "category": "accidents",
+      "language": "ko",
+      "pdf_type": "chart",
+      "question": "2분기 아차사고 건수는?",
+      "expected_answer": "9",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-CHART",
+          "page": 2,
+          "content_type": "image"
+        }
+      ]
+    },
+    {
+      "question_id": "E16",
+      "document_id": "TYPE-CHART",
+      "category": "accidents",
+      "language": "en",
+      "pdf_type": "chart",
+      "question": "How many safety incidents in May?",
+      "expected_answer": "ABSTAIN",
+      "answerable": false,
+      "expected_evidence": []
+    },
+    {
+      "question_id": "E17",
+      "document_id": "TYPE-IMAGE",
+      "category": "equipment",
+      "language": "ko",
+      "pdf_type": "image",
+      "question": "제어반 배치도에서 B는?",
+      "expected_answer": "비상정지 (STOP)",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-IMAGE",
+          "page": 1,
+          "content_type": "image"
+        }
+      ]
+    },
+    {
+      "question_id": "E18",
+      "document_id": "TYPE-IMAGE",
+      "category": "equipment",
+      "language": "mixed",
+      "pdf_type": "image",
+      "question": "배치도에서 D는?",
+      "expected_answer": "커넥터 (Connector)",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-IMAGE",
+          "page": 1,
+          "content_type": "image"
+        }
+      ]
+    },
+    {
+      "question_id": "E19",
+      "document_id": "TYPE-IMAGE",
+      "category": "equipment",
+      "language": "mixed",
+      "pdf_type": "image",
+      "question": "제어반 배치도에서 B의 색상은?",
+      "expected_answer": "ABSTAIN",
+      "answerable": false,
+      "expected_evidence": []
+    },
+    {
+      "question_id": "E20",
+      "document_id": "TYPE-IMAGE",
+      "category": "equipment",
+      "language": "en",
+      "pdf_type": "image",
+      "question": "Who manufactured the control panel?",
+      "expected_answer": "ABSTAIN",
+      "answerable": false,
+      "expected_evidence": []
+    },
+    {
+      "question_id": "E21",
+      "document_id": "TYPE-SCAN",
+      "category": "management",
+      "language": "ko",
+      "pdf_type": "scanned",
+      "question": "점검 보고서 문서번호는?",
+      "expected_answer": "OCR-2026-015",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-SCAN",
+          "page": 1,
+          "content_type": "ocr_text"
+        }
+      ]
+    },
+    {
+      "question_id": "E22",
+      "document_id": "TYPE-SCAN",
+      "category": "management",
+      "language": "ko",
+      "pdf_type": "scanned",
+      "question": "점검 보고서 구역은?",
+      "expected_answer": "B-03",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-SCAN",
+          "page": 1,
+          "content_type": "ocr_text"
+        }
+      ]
+    },
+    {
+      "question_id": "E23",
+      "document_id": "TYPE-SCAN",
+      "category": "management",
+      "language": "ko",
+      "pdf_type": "scanned",
+      "question": "점검 보고서 미완료 건수는?",
+      "expected_answer": "2건",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-SCAN",
+          "page": 1,
+          "content_type": "ocr_text"
+        }
+      ]
+    },
+    {
+      "question_id": "E24",
+      "document_id": "TYPE-SCAN",
+      "category": "management",
+      "language": "en",
+      "pdf_type": "scanned",
+      "question": "What is the corrective action due date?",
+      "expected_answer": "2026-12-10",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-SCAN",
+          "page": 2,
+          "content_type": "ocr_text"
+        }
+      ]
+    },
+    {
+      "question_id": "E25",
+      "document_id": "TYPE-SCAN",
+      "category": "management",
+      "language": "en",
+      "pdf_type": "scanned",
+      "question": "What is the inspector's phone number?",
+      "expected_answer": "ABSTAIN",
+      "answerable": false,
+      "expected_evidence": []
+    },
+    {
+      "question_id": "E26",
+      "document_id": "TYPE-MIXED",
+      "category": "fall",
+      "language": "ko",
+      "pdf_type": "mixed",
+      "question": "위험 유형 X 건수는?",
+      "expected_answer": "12",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-MIXED",
+          "page": 1,
+          "content_type": "table_row"
+        }
+      ]
+    },
+    {
+      "question_id": "E27",
+      "document_id": "TYPE-MIXED",
+      "category": "fall",
+      "language": "en",
+      "pdf_type": "mixed",
+      "question": "What is the guardrail height?",
+      "expected_answer": "110 cm",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-MIXED",
+          "page": 1,
+          "content_type": "text"
+        }
+      ]
+    },
+    {
+      "question_id": "E28",
+      "document_id": "TYPE-MIXED",
+      "category": "fall",
+      "language": "mixed",
+      "pdf_type": "mixed",
+      "question": "W2 near-miss 건수는?",
+      "expected_answer": "5",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-MIXED",
+          "page": 1,
+          "content_type": "chart_point"
+        }
+      ]
+    },
+    {
+      "question_id": "E29",
+      "document_id": "TYPE-MIXED",
+      "category": "fall",
+      "language": "ko",
+      "pdf_type": "mixed",
+      "question": "집계 제외 건수는?",
+      "expected_answer": "2건",
+      "answerable": true,
+      "expected_evidence": [
+        {
+          "document_id": "TYPE-MIXED",
+          "page": 1,
+          "content_type": "footnote"
+        }
+      ]
+    },
+    {
+      "question_id": "E30",
+      "document_id": "TYPE-MIXED",
+      "category": "fall",
+      "language": "ko",
+      "pdf_type": "mixed",
+      "question": "A 구역 점검 담당자 이름은?",
+      "expected_answer": "ABSTAIN",
+      "answerable": false,
+      "expected_evidence": []
+    }
+  ]
+}

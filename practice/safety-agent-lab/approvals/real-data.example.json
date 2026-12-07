@@ -1,0 +1,105 @@
+{
+  "approval_id": "EXAMPLE-NOT-APPROVED",
+  "note": "Template only. Copy to approvals/real-data.json and set a flag to true only after the PM records the matching approval. Source: rag-basic PR #274 manifest at c367653e6ac1083deb9b039d2604d550774e16b8.",
+  "documents": [
+    {
+      "document_id": "CS-RAILING",
+      "sha256": "391cbabae6c94feb18026f102f71a053171a9923e7a210b385146a835b20e3d1",
+      "source_url": "https://moel.go.kr/local/busan/news/notice/noticeView.do?bbs_seq=20250300967",
+      "pages": 4,
+      "local_processing": false,
+      "external_embedding": false,
+      "external_llm": false,
+      "student_distribution": false,
+      "status": "PENDING_AGENCY_CONFIRMATION"
+    },
+    {
+      "document_id": "CS-SCAFFOLDOPS",
+      "sha256": "81fed1de9e28c78dff568632470e6a264059f0f6744c9d64c9cb4cfc97a1296c",
+      "source_url": "https://www.moel.go.kr/local/daegu/info/dataroom/view.do?bbs_seq=20261000585",
+      "pages": 4,
+      "local_processing": false,
+      "external_embedding": false,
+      "external_llm": false,
+      "student_distribution": false,
+      "status": "PENDING_AGENCY_CONFIRMATION"
+    },
+    {
+      "document_id": "CS-CHECKFALL",
+      "sha256": "0ac5e66036918119d78cf74c0248c7d435d004c8cffec5589e68d80cae4b06b2",
+      "source_url": "https://moel.go.kr/local/busan/news/notice/noticeView.do?bbs_seq=20250300967",
+      "pages": 2,
+      "local_processing": false,
+      "external_embedding": false,
+      "external_llm": false,
+      "student_distribution": false,
+      "status": "PENDING_AGENCY_CONFIRMATION"
+    },
+    {
+      "document_id": "CS-THAWOPS26",
+      "sha256": "033040af9d2582a4225f555c51a25e98d3c0af72daeb50426d7bdeb4b35e786e",
+      "source_url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20260200944",
+      "pages": 2,
+      "local_processing": false,
+      "external_embedding": false,
+      "external_llm": false,
+      "student_distribution": false,
+      "status": "PENDING_AGENCY_CONFIRMATION"
+    },
+    {
+      "document_id": "CS-EXCAVPOLICY",
+      "sha256": "fab759af3a1c5c453ab9a94478f4a2d6d7bdf2f02077d7a4041c2e05df166016",
+      "source_url": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FileName=250528%28%EC%A1%B0%EA%B0%84%29%28%EB%B3%84%EC%B2%A8%29+%EA%B5%B4%EC%B0%A9%EA%B3%B5%EC%82%AC%EC%9E%A5+%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC+%EA%B0%95%ED%99%94%EB%B0%A9%EC%95%88%28%EA%B1%B4%EC%84%A4%EC%95%88%EC%A0%84%EA%B3%BC%29.pdf&FilePath=%2Fupload%2Fportal%2FDextUpload%2F202505%2F20250527_093729_360.pdf",
+      "pages": 27,
+      "local_processing": false,
+      "external_embedding": false,
+      "external_llm": false,
+      "student_distribution": false,
+      "status": "PENDING_AGENCY_CONFIRMATION"
+    },
+    {
+      "document_id": "CS-CHECK50",
+      "sha256": "2e6f6e3abaf3ffc785832a96e10d225e6c913dc548c85247a05310f56e665901",
+      "source_url": "https://moel.go.kr/local/busan/news/notice/noticeView.do?bbs_seq=20250300967",
+      "pages": 8,
+      "local_processing": false,
+      "external_embedding": false,
+      "external_llm": false,
+      "student_distribution": false,
+      "status": "PENDING_AGENCY_CONFIRMATION"
+    },
+    {
+      "document_id": "CS-PRACTICES",
+      "sha256": "5b2ee88c20ea65d2617c8b63f8febf36c2fa90a29af84d86bf7b21a6718ebe03",
+      "source_url": "https://www.moel.go.kr/local/uijeongbu/news/notice/noticeView.do?bbs_seq=20260300606",
+      "pages": 24,
+      "local_processing": false,
+      "external_embedding": false,
+      "external_llm": false,
+      "student_distribution": false,
+      "status": "PENDING_AGENCY_CONFIRMATION"
+    },
+    {
+      "document_id": "CS-CASE22",
+      "sha256": "66e541f0254f3cf08a776c2c91585bc0f370bf1136246252fb0969a25c156038",
+      "source_url": "https://www.moel.go.kr/local/daejeon/info/dataroom/view.do?bbs_seq=20220301668",
+      "pages": 2,
+      "local_processing": false,
+      "external_embedding": false,
+      "external_llm": false,
+      "student_distribution": false,
+      "status": "PENDING_AGENCY_CONFIRMATION"
+    },
+    {
+      "document_id": "CS-CASE19B",
+      "sha256": "0490223bd31df4eb2df51140b08e04bf6f6c8b413c8905899cacbd03f48f7ecb",
+      "source_url": "https://www.moel.go.kr/local/seouldongbu/info/dataroom/view.do?bbs_seq=20190700845",
+      "pages": 7,
+      "local_processing": false,
+      "external_embedding": false,
+      "external_llm": false,
+      "student_distribution": false,
+      "status": "PENDING_AGENCY_CONFIRMATION"
+    }
+  ]
+}

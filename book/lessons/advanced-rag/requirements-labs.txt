@@ -1,0 +1,11 @@
+# Chapter 01-10 labs. numpy is required at runtime by langchain_core InMemoryVectorStore (cosine_similarity). mcp is pinned <2 because chapter09 uses mcp.server.fastmcp (removed in mcp 2.x).
+# GENERATED from the verified environment of the 2026-12-05 PoC (no new version selection).
+# Python 3.12. Exact pins; platform-only packages keep their environment marker.
+-r ../../../practice/advanced-rag/instructor-starter-kit/requirements-dev.txt
+
+# --- direct dependencies ---
+langchain-text-splitters==1.2.0
+numpy==2.5.5
+# also direct here, pinned by the included file: langchain-core==1.9.0, mcp==1.30.0 (kit runtime since Gate D)
+
+# --- transitive dependencies (pinned for reproducibility) ---
