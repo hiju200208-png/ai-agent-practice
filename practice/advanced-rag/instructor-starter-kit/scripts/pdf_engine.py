@@ -270,24 +270,86 @@ def prepare(path: Path, *, strategy: str = "auto", expected: str = "ko", allow_w
 
 
 def classify_error(exc: BaseException) -> dict:
-    """Error kind without the exception text (provider messages may echo request data)."""
+    """오류 메시지 없이 종류와 코드만 반환한다."""
     import httpx
-    names = {c.__name__ for c in type(exc).__mro__}
+
+    try:
+        import psycopg
+    except ImportError:
+        psycopg = None
+
+    names = {cls.__name__ for cls in type(exc).__mro__}
+
     response = getattr(exc, "response", None)
-    status = getattr(exc, "status_code", None) or getattr(response, "status_code", None)
-    if "APITimeoutError" in names or isinstance(exc, (httpx.TimeoutException, TimeoutError)):
+    status = (
+        getattr(exc, "status_code", None)
+        or getattr(response, "status_code", None)
+    )
+
+    sqlstate = getattr(exc, "sqlstate", None)
+    is_postgres = (
+        psycopg is not None
+        and isinstance(exc, psycopg.Error)
+    )
+
+    if (
+        "APITimeoutError" in names
+        or isinstance(exc, (httpx.TimeoutException, TimeoutError))
+        or (
+            is_postgres
+            and isinstance(exc, psycopg.errors.ConnectionTimeout)
+        )
+    ):
         kind = "TIMEOUT"
-    elif "APIConnectionError" in names or isinstance(exc, (httpx.TransportError, ConnectionError)):
+
+    elif (
+        "APIConnectionError" in names
+        or isinstance(exc, (httpx.TransportError, ConnectionError))
+    ):
         kind = "CONNECTION"
+
     elif isinstance(status, int):
         kind = f"HTTP_{status}"
-    elif "APIError" in names and type(exc).__module__.startswith("postgrest"):
-        kind = "DB_API_ERROR"  # PostgREST error response; it carries the SQL/PostgREST code, not the HTTP status
+
+    elif (
+        "APIError" in names
+        and type(exc).__module__.startswith("postgrest")
+    ):
+        kind = "DB_API_ERROR"
+
+    elif is_postgres:
+        if (
+            isinstance(sqlstate, str)
+            and sqlstate.startswith("08")
+        ):
+            kind = "CONNECTION"
+        elif (
+            isinstance(exc, psycopg.OperationalError)
+            and not sqlstate
+        ):
+            kind = "CONNECTION"
+        else:
+            kind = "DB_ERROR"
+
     else:
         kind = "ERROR"
-    code = getattr(exc, "code", None)
-    return {"kind": kind, "type": type(exc).__name__, "status_code": status if isinstance(status, int) else None,
-            "code": code if isinstance(code, str) and len(code) <= 16 else None}
+
+    code = (
+        sqlstate
+        if isinstance(sqlstate, str) and sqlstate
+        else getattr(exc, "code", None)
+    )
+
+    return {
+        "kind": kind,
+        "type": type(exc).__name__,
+        "status_code": status if isinstance(status, int) else None,
+        "code": (
+            code
+            if isinstance(code, str) and len(code) <= 16
+            else None
+        ),
+    }
 
 
 def vector_problem(vectors, n: int, dim: int | None) -> str | None:
